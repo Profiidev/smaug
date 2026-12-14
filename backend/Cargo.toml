@@ -81,7 +81,7 @@ tower = { version = "=0.5.3", features = ["util"] }
 reqwest = { version = "=0.13.5", features = ["form", "json"] }
 # tests build ordered request bodies with `json!`; the server itself parses
 # ordered maps straight into `IndexMap` and does not need it
-serde_json = { version = "=1.0.154", features = ["preserve_order"] }
+serde_json = { version = "=1.0.157", features = ["preserve_order"] }
 base64 = "=0.23.1"
 rsa = { version = "=0.10.0", features = ["pkcs1v15"] }
 uuid = { version = "=1.29.3", features = ["v4"] }
