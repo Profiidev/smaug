@@ -90,7 +90,10 @@ impl Ctx {
 
   async fn as_admin(&self) {
     self.server.clear_cookies();
-    let resp = self.server.login("admin@example.com", "hunter2password").await;
+    let resp = self
+      .server
+      .login("admin@example.com", "hunter2password")
+      .await;
     assert_eq!(resp.status(), StatusCode::OK);
   }
 
