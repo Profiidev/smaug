@@ -205,7 +205,7 @@ async fn egg_permissions() {
 
   // member user without any egg permission
   let email = format!("{}@example.com", unique("member"));
-  let password = server.encrypt_password("memberpass1").await;
+  let password = server.encrypt_password("memberpassword1").await;
   let resp = server
     .post(
       "/user/management",
@@ -248,7 +248,7 @@ async fn egg_permissions() {
 
   // logged in, no egg permissions: 403 everywhere
   assert_eq!(
-    server.login(&email, "memberpass1").await.status(),
+    server.login(&email, "memberpassword1").await.status(),
     StatusCode::OK
   );
   let forbidden = async |server: &TestServer, view: StatusCode| {
@@ -271,18 +271,18 @@ async fn egg_permissions() {
 
   // egg:view only: reads work, writes stay forbidden
   server.clear_cookies();
-  server.login("admin@example.com", "hunter2pass").await;
+  server.login("admin@example.com", "hunter2password").await;
   server.put("/group", set_perms(json!(["egg:view"]))).await;
   server.clear_cookies();
-  server.login(&email, "memberpass1").await;
+  server.login(&email, "memberpassword1").await;
   forbidden(&server, StatusCode::OK).await;
 
   // egg:edit (without view) can write
   server.clear_cookies();
-  server.login("admin@example.com", "hunter2pass").await;
+  server.login("admin@example.com", "hunter2password").await;
   server.put("/group", set_perms(json!(["egg:edit"]))).await;
   server.clear_cookies();
-  server.login(&email, "memberpass1").await;
+  server.login(&email, "memberpassword1").await;
   assert_eq!(server.get("/eggs").await.status(), StatusCode::FORBIDDEN);
   assert_eq!(server.put("/eggs", edit).await.status(), StatusCode::OK);
   assert_eq!(

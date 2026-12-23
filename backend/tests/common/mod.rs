@@ -158,7 +158,7 @@ impl TestServer {
   /// Complete first-run setup with a default admin on an already booted server.
   pub async fn with_admin(server: TestServer) -> (TestServer, Uuid) {
     let id = server
-      .setup_admin("admin", "admin@example.com", "hunter2pass")
+      .setup_admin("admin", "admin@example.com", "hunter2password")
       .await;
     (server, id)
   }
@@ -408,7 +408,7 @@ pub fn egg_envs(info: &Value) -> Vec<&str> {
     .collect()
 }
 
-pub const MEMBER_PASSWORD: &str = "memberpass1";
+pub const MEMBER_PASSWORD: &str = "memberpassword1";
 
 pub fn uuid_of(v: &Value) -> Uuid {
   v["uuid"]
