@@ -236,7 +236,7 @@ async fn node_permissions() {
 
   // member user without any node permission
   let email = format!("{}@example.com", unique("member"));
-  let password = server.encrypt_password("memberpass1").await;
+  let password = server.encrypt_password("memberpassword1").await;
   let resp = server
     .post(
       "/user/management",
@@ -284,17 +284,17 @@ async fn node_permissions() {
 
   // logged in, no node permissions: 403 everywhere
   assert_eq!(
-    server.login(&email, "memberpass1").await.status(),
+    server.login(&email, "memberpassword1").await.status(),
     StatusCode::OK
   );
   all(&server, StatusCode::FORBIDDEN, StatusCode::FORBIDDEN).await;
 
   let as_member_with = async |perms: Value| {
     server.clear_cookies();
-    server.login("admin@example.com", "hunter2pass").await;
+    server.login("admin@example.com", "hunter2password").await;
     server.put("/group", set_perms(perms)).await;
     server.clear_cookies();
-    server.login(&email, "memberpass1").await;
+    server.login(&email, "memberpassword1").await;
   };
 
   // node:view only: reads work, writes stay forbidden

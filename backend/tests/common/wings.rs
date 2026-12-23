@@ -259,7 +259,10 @@ impl Ctx {
 
   pub async fn as_admin(&self) {
     self.server.clear_cookies();
-    self.server.login("admin@example.com", "hunter2pass").await;
+    self
+      .server
+      .login("admin@example.com", "hunter2password")
+      .await;
   }
 
   pub async fn ws(

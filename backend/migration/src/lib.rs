@@ -21,6 +21,7 @@ impl MigratorTrait for Migrator {
       Box::new(centaurus::db::migrations::m4_groups::Migration),
       Box::new(centaurus::db::migrations::m5_setup::Migration),
       Box::new(centaurus::db::migrations::m6_user_oidc_subject::Migration),
+      Box::new(centaurus::db::migrations::m7_user_password_changed_at::Migration),
       Box::new(m20260123_145152_node::Migration),
       Box::new(m20260713_131936_eggs::Migration),
       Box::new(m20261021_120000_servers::Migration),
